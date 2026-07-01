@@ -1,0 +1,23 @@
+CREATE TABLE [tmp].[FileImport]
+(
+[PersonnelCode] [bigint] NOT NULL,
+[PersonnelName] [nvarchar] (max) NULL,
+[PersonnelLastName] [nvarchar] (max) NULL,
+[FatherName] [nvarchar] (max) NULL,
+[NationalCode] [bigint] NULL,
+[OrganizationCode] [int] NULL,
+[AccountNumber] [bigint] NULL,
+[OrganizationShare] [decimal] (18, 3) NULL,
+[PersonnelShare] [decimal] (18, 3) NULL,
+[RowNumber] [int] NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+
+BULK INSERT [tmp].[FileImport]
+		FROM 'D:\Test.csv'
+		WITH (
+			FIELDTERMINATOR = ',',
+			ROWTERMINATOR = '\n',
+			MAXERRORS = 10,
+			CODEPAGE = '65001'
+		);
