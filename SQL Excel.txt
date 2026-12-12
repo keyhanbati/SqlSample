@@ -1,3 +1,5 @@
+--SQL Analisis plugin
+
 SELECT
   sh1.nationalcode
 FROM
