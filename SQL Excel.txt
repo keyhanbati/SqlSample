@@ -1,0 +1,22 @@
+SELECT
+  sh1.nationalcode
+FROM
+  Sheet1 sh1
+join Sheet2 sh2 on sh1.nationalcode = sh2.nationalcode
+GROUP BY sh1.nationalcode
+ORDER BY sh1.nationalcode DESC
+LIMIT 10
+
+
+
+
+SELECT
+  tbl.*
+FROM
+  گزارش tbl
+WHERE "ثبت پرسنل هدیه خارج از سامانه"
+	='3186'
+
+SELECT column_name
+FROM information_schema.columns
+WHERE table_name = 'گزارش';
